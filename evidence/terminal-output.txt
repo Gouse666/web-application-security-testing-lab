@@ -1,0 +1,81 @@
+$ podman pull docker.io/bkimminich/juice-shop
+Trying to pull docker.io/bkimminich/juice-shop:latest...
+Getting image source signatures
+Copying blob 2780920e5dbf done
+Copying blob 47022ed985f7 done
+Copying blob fc4330146a1c done
+Copying blob c172f21841df done
+Copying blob 777e9d0975e4 done
+Copying blob d6b1b89eccac done
+Copying blob 7c12895b777b done
+Copying blob 3214acf345c0 done
+Copying blob 52630fc75a18 done
+Copying blob dd64bf2dd177 done
+Copying blob b839dfae01f6 done
+Copying blob c3c9c2f21e6c done
+Copying blob ec1b04bf2eb2 done
+Copying blob 2bbca3501723 done
+Copying blob dc3a277fba81 done
+Copying blob 7c99b5774dc0 done
+Copying blob 208bf18bfcdc done
+Copying blob dd0d9bfd3bee done
+Copying blob 7cc70dfd88cf done
+Copying blob 8224d91da70b done
+Copying blob 1a4be5562d92 done
+Copying blob b74fd2a1e7a9 done
+Copying blob 93f41e27dec9 done
+Copying blob 856e32c81031 done
+Copying config e8d7ef6672 done
+Writing manifest to image destination
+e8d7ef6672b46f8df3b8f559ec79600f2c2fa29d5b1f20d131f7737356ca907f
+
+$ podman logs juice-shop
+Error: no container with name or ID "juice-shop" found: no such container
+
+$ podman ps
+CONTAINER ID  IMAGE                                   COMMAND               CREATED         STATUS         PORTS                     NAMES
+00bdc8fb7f8c  docker.io/bkimminich/juice-shop:latest  /juice-shop/build...  20 seconds ago  Up 20 seconds  127.0.0.1:3000->3000/tcp  juice-shop
+
+$ podman logs juice-shop
+info: Detected Node.js version v24.23.0 (SUCCESS)
+info: Detected OS linux (SUCCESS)
+info: Detected CPU x64 (SUCCESS)
+info: Configuration default validated (SUCCESS)
+info: Entity models 22 of 22 are initialized (SUCCESS)
+info: Port 3000 is available (SUCCESS)
+info: Required file server.js is present (SUCCESS)
+info: Required file index.html is present (SUCCESS)
+info: Required file styles.css is present (SUCCESS)
+info: Required file main.js is present (SUCCESS)
+info: Required file polyfills.js is present (SUCCESS)
+info: Required file matching /^hacking-instructor-.+\.js$/ is present (SUCCESS)
+info: All dependencies in ./package.json are satisfied (SUCCESS)
+info: Domain https://www.alchemy.com/ is reachable (SUCCESS)
+warn: Environment variable ALCHEMY_API_KEY is not present (WARNING)
+warn: "Mint the Honey Pot" challenge will not work as intended without a valid ALCHEMY_API_KEY
+warn: "Wallet Depletion" challenge will not work as intended without a valid ALCHEMY_API_KEY
+warn: Domain http://localhost:11434/v1 is not reachable (WARNING)
+warn: "Chatbot Prompt Injection" challenge will not work as intended without access to http://localhost:11434/v1
+warn: "Greedy Chatbot Manipulation" challenge will not work as intended without access to http://localhost:11434/v1
+warn: "AI Debugging" challenge will not work as intended without access to http://localhost:11434/v1
+warn: "System Prompt Extraction" challenge will not work as intended without access to http://localhost:11434/v1
+info: Server listening on port 3000
+
+
+$ curl -I http://127.0.0.1:3000
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: *
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Permissions-Policy: payment=(self)
+X-Recruiting: /#/jobs
+Accept-Ranges: bytes
+Cache-Control: public, max-age=0
+Last-Modified: Tue, 08 Dec 2026 18:34:58 GMT
+ETag: W/"2700-1a256effc50"
+Content-Type: text/html; charset=UTF-8
+Content-Length: 9984
+Vary: Accept-Encoding
+Date: Tue, 15 Dec 2026 15:48:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
